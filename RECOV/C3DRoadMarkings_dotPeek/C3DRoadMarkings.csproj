@@ -1,0 +1,668 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!--Project was exported from assembly: D:\A S H U\DUMP\ROAD MARKING\C3DRoadMarkings.dll-->
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{B2FA7A94-995F-4B19-8A5C-4A447B291B59}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AssemblyName>C3DRoadMarkings</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <ApplicationVersion>1.0.0.0</ApplicationVersion>
+    <FileAlignment>512</FileAlignment>
+    <RootNamespace>C3DRoadMarkings</RootNamespace>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="System" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="C3DEntry.cs" />
+    <Compile Include="Constants.cs" />
+    <Compile Include="ViewModels\VmAddFM.cs" />
+    <Compile Include="ViewModels\VmAddAM.cs" />
+    <Compile Include="ViewModels\VmAddBM.cs" />
+    <Compile Include="ViewModels\VmAddHM.cs" />
+    <Compile Include="ViewModels\VmAddLM.cs" />
+    <Compile Include="ViewModels\VMAddRoadMarking.cs" />
+    <Compile Include="ViewModels\VmAddDM.cs" />
+    <Compile Include="ViewModels\VmAddTM.cs" />
+    <Compile Include="Utils\BlockRefUtils.cs" />
+    <Compile Include="Utils\GetAcadUserInputs.cs" />
+    <Compile Include="Utils\LineUtils.cs" />
+    <Compile Include="Utils\UnitConversion.cs" />
+    <Compile Include="Properties\Resources.cs" />
+    <Compile Include="Models\Abbrevation.cs" />
+    <Compile Include="Models\AbbreviationContent.cs" />
+    <Compile Include="Models\ArrowMarkings.cs" />
+    <Compile Include="Models\BlockMarkings.cs" />
+    <Compile Include="Models\Chevron.cs" />
+    <Compile Include="Models\FacilityMarking.cs" />
+    <Compile Include="Models\DirectionalMarking.cs" />
+    <Compile Include="Models\EnumRoadMarkingCategroy.cs" />
+    <Compile Include="Models\EnumMarkingTypes.cs" />
+    <Compile Include="Models\HazardMarkings.cs" />
+    <Compile Include="Models\LongitudinalMarkings.cs" />
+    <Compile Include="Models\IRoadIMarkingsCategory.cs" />
+    <Compile Include="Models\MarkingType.cs" />
+    <Compile Include="Models\TransverseMarking.cs" />
+    <Compile Include="Commands\AddDMRequest.cs" />
+    <Compile Include="Commands\AddAMRequest.cs" />
+    <Compile Include="Commands\AddBMRequest.cs" />
+    <Compile Include="Commands\AddHMRequest.cs" />
+    <Compile Include="Commands\AddLMRequest.cs" />
+    <Compile Include="Commands\AddFMRequest.cs" />
+    <Compile Include="Commands\AddTMRequest.cs" />
+    <Compile Include="ButtonCommands\CmdAddFM.cs" />
+    <Compile Include="ButtonCommands\CmdAddDirectionalRM.cs" />
+    <Compile Include="ButtonCommands\CmdAddArrowRM.cs" />
+    <Compile Include="ButtonCommands\CmdAddBlockRM.cs" />
+    <Compile Include="ButtonCommands\CmdAddHazardRM.cs" />
+    <Compile Include="ButtonCommands\CmdAddTransverseRM.cs" />
+    <Compile Include="ButtonCommands\CmdAddLongitudinalRM.cs" />
+    <Compile Include="UI\FormsSelectBM.xaml.cs">
+      <DependentUpon>formsselectbm.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="UI\FormsAM.xaml.cs">
+      <DependentUpon>formsam.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="UI\FormsHM.xaml.cs">
+      <DependentUpon>formshm.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="UI\FormsDM.xaml.cs">
+      <DependentUpon>formsdm.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="UI\FormsSelectAM.xaml.cs">
+      <DependentUpon>formsselectam.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="UI\FormsSelectRoadPattern.xaml.cs">
+      <DependentUpon>formsselectroadpattern.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="UI\FormsTM.xaml.cs">
+      <DependentUpon>formstm.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="UI\FormsSelectDM.xaml.cs">
+      <DependentUpon>formsselectdm.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="UI\FormsSelectTM.xaml.cs">
+      <DependentUpon>formsselecttm.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="UI\FormsFM.xaml.cs">
+      <DependentUpon>formsfm.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="UI\FormsSelectLM.xaml.cs">
+      <DependentUpon>formsselectlm.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="UI\FormsBM.xaml.cs">
+      <DependentUpon>formsbm.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="UI\FormsSelectHM.xaml.cs">
+      <DependentUpon>formsselecthm.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="UI\FormsSelectFM.xaml.cs">
+      <DependentUpon>formsselectfm.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="UI\FormsLM.xaml.cs">
+      <DependentUpon>formslm.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="bin\debug\rmblocks\.blocksmetadata\am-01n.dwg.a$c48ad5284.96_64_64_0.png" />
+    <Resource Include="bin\debug\rmblocks\.blocksmetadata\am-01n.dwg.png" />
+    <Resource Include="bin\debug\rmblocks\.blocksmetadata\tm-01.dwg.c200.96_64_64_0.png" />
+    <Resource Include="bin\debug\rmblocks\.blocksmetadata\tm-01.dwg.png" />
+    <Resource Include="bin\debug\rmblocks\bocksmodified.txt" />
+    <Resource Include="bin\rmblocks_002520_well\.blocksmetadata\tm-01.dwg.c200.96_64_64_0.png" />
+    <Resource Include="bin\rmblocks_002520_well\.blocksmetadata\tm-01.dwg.png" />
+    <Resource Include="properties\am3.png" />
+    <Resource Include="properties\bm2.png" />
+    <Resource Include="properties\dm1.png" />
+    <Resource Include="properties\fm1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="bin\Debug\Properties\AM3.png" />
+    <EmbeddedResource Include="bin\Debug\Properties\BM2.png" />
+    <EmbeddedResource Include="bin\Debug\Properties\DM1.png" />
+    <EmbeddedResource Include="bin\Debug\Properties\FM1.png" />
+    <EmbeddedResource Include="bin\Debug\Properties\HM3.png" />
+    <EmbeddedResource Include="bin\Debug\Properties\LM3.png" />
+    <EmbeddedResource Include="bin\Debug\Properties\TM3.png" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\AM-01N.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\AM-02.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\AM-03.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\AM-04.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\AM-05.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\AM-06.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\AM-07.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\AM-08.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\AM-09.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\AM-10.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\AM-11.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\AM-12.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\AM-13.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\AM-14.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\AM-15.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\AM-16.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\AM-17.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\AM-18.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\AM-19.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\AM-20.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\AM-21.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\AM-22.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\AM-23.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\AM-24.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\BM-01.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\BM-02.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\BM-03.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\BM-04.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\BM-05.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\BM-06.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\BM-07.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\BM-08.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\DM-01.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\DM-02.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\DM-03.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\DM-04.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\DM-05.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\DM-06.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\DM-07.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\DM-08.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\DM-09.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\DM-10.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\DM-11.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\DM-12.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\DM-13.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\DM-14.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\DM-15.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\DM-16.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\DM-17.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\DM-18.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\DM-19.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\DM-20.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\DM-21.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\DM-22.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\FM-01.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\FM-02.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\FM-03.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\FM-04.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\FM-05.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\FM-06.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\FM-07.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\FM-08.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\FM-09.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\FM-10.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\FM-11.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\FM-12.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\FM-13.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\FM-14.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\FM-15.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\FM-16.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\FM-17.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\FM-18.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\FM-19.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\FM-20.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\HM-01.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\HM-02.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\HM-03.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\HM-04.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\HM-05.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\HM-06.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\HM-07.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\HM-08.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\HM-09.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\HM-10.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\HM-11.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\HM-12.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\HM-13.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\HM-14.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\HM-15.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\HM-16.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\HM-17.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\HM-18.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\HM-19.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\HM-20.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\HM-21.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\HM-22.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\HM-23.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\HM-24.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\HM-25.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\HM-26.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\HM-27.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\HM-28.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\LM-01.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\LM-02.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\LM-03.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\LM-04.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\LM-05.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\LM-06.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\LM-07.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\LM-08.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\LM-09.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\LM-10.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\LM-11.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\LM-12.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\LM-13.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\LM-14.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\LM-15.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\LM-16.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\LM-17.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\LM-18.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\LM-19.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\LM-20.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\LM-21.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\LM-22.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\LM-23.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\LM-24.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\LM-25.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\LM-26.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\LM-27.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\LM-28.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\LM-29.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\LM-30.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\LM-31.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\Sample.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\TM-01.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\TM-02.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\TM-03.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\TM-04.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\TM-05.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\TM-06.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\TM-07.JPG" />
+    <EmbeddedResource Include="bin\Debug\Resources\Images\TM-08.JPG" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\AM-01.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\AM-01N.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\AM-02.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\AM-03.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\AM-04.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\AM-05.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\AM-06.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\AM-06N.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\AM-07.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\AM-07N.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\AM-08.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\AM-09.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\AM-10.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\AM-11.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\AM-12.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\AM-13.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\AM-14.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\AM-15.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\AM-16.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\AM-17.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\AM-18.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\AM-19.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\AM-20.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\AM-21.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\AM-22.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\AM-23.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\AM-24.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\BM-01.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\BM-02.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\BM-03.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\BM-04.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\BM-05.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\BM-06.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\BM-07.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\BM-08.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\DM-01.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\DM-02.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\DM-03.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\DM-04.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\DM-05.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\DM-06.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\DM-07.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\DM-08.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\DM-09.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\DM-10.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\DM-11.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\DM-12.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\DM-13.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\DM-14.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\DM-15.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\DM-16.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\DM-17.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\DM-18.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\DM-19.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\DM-20.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\DM-21.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\DM-22.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\FM-01.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\FM-02.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\FM-03.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\FM-04.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\FM-05.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\FM-06.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\FM-07.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\FM-08.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\FM-09.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\FM-10.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\FM-11.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\FM-12.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\FM-13.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\FM-14.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\FM-15.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\FM-16.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\FM-17.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\FM-18.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\FM-19.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\FM-20.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\HM-01.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\HM-02.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\HM-03.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\HM-04.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\HM-05.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\HM-06.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\HM-07.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\HM-08.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\HM-09.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\HM-10.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\HM-11.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\HM-12.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\HM-13.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\HM-14.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\HM-15.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\HM-16.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\HM-17.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\HM-18.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\HM-19.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\HM-20.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\HM-21.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\HM-22.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\HM-23.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\HM-24.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\HM-25.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\HM-26.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\HM-27.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\HM-28.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\LM-01.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\LM-02.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\LM-03.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\LM-04.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\LM-05.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\LM-06.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\LM-07.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\LM-08.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\LM-09.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\LM-10.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\LM-11.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\LM-12.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\LM-13.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\LM-14.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\LM-15.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\LM-16.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\LM-17.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\LM-18.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\LM-19.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\LM-20.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\LM-21.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\LM-22.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\LM-23.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\LM-24.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\LM-25.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\LM-26.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\LM-27.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\LM-28.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\LM-29.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\LM-30.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\LM-31.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\TM-01.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\TM-01.dwgMod" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\TM-01.dwgOG" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\TM-02.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\TM-03.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\TM-04.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\TM-05.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\TM-06.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\TM-07.dwg" />
+    <EmbeddedResource Include="bin\Debug\RMBlocks\TM-08.dwg" />
+    <EmbeddedResource Include="Properties\HM3.png" />
+    <EmbeddedResource Include="Properties\LM.png" />
+    <EmbeddedResource Include="Properties\LM3.png" />
+    <EmbeddedResource Include="Properties\Resources.resx" />
+    <EmbeddedResource Include="Resources\Images\AM-01N.JPG" />
+    <EmbeddedResource Include="Resources\Images\AM-02.JPG" />
+    <EmbeddedResource Include="Resources\Images\AM-03.JPG" />
+    <EmbeddedResource Include="Resources\Images\AM-04.JPG" />
+    <EmbeddedResource Include="Resources\Images\AM-05.JPG" />
+    <EmbeddedResource Include="Resources\Images\AM-06.JPG" />
+    <EmbeddedResource Include="Resources\Images\AM-07.JPG" />
+    <EmbeddedResource Include="Resources\Images\AM-08.JPG" />
+    <EmbeddedResource Include="Resources\Images\AM-09.JPG" />
+    <EmbeddedResource Include="Resources\Images\AM-10.JPG" />
+    <EmbeddedResource Include="Resources\Images\AM-11.JPG" />
+    <EmbeddedResource Include="Resources\Images\AM-12.JPG" />
+    <EmbeddedResource Include="Resources\Images\AM-13.JPG" />
+    <EmbeddedResource Include="Resources\Images\AM-14.JPG" />
+    <EmbeddedResource Include="Resources\Images\AM-15.JPG" />
+    <EmbeddedResource Include="Resources\Images\AM-16.JPG" />
+    <EmbeddedResource Include="Resources\Images\AM-17.JPG" />
+    <EmbeddedResource Include="Resources\Images\AM-18.JPG" />
+    <EmbeddedResource Include="Resources\Images\AM-19.JPG" />
+    <EmbeddedResource Include="Resources\Images\AM-20.JPG" />
+    <EmbeddedResource Include="Resources\Images\AM-21.JPG" />
+    <EmbeddedResource Include="Resources\Images\AM-22.JPG" />
+    <EmbeddedResource Include="Resources\Images\AM-23.JPG" />
+    <EmbeddedResource Include="Resources\Images\AM-24.JPG" />
+    <EmbeddedResource Include="Resources\Images\BM-01.JPG" />
+    <EmbeddedResource Include="Resources\Images\BM-02.JPG" />
+    <EmbeddedResource Include="Resources\Images\BM-03.JPG" />
+    <EmbeddedResource Include="Resources\Images\BM-04.JPG" />
+    <EmbeddedResource Include="Resources\Images\BM-05.JPG" />
+    <EmbeddedResource Include="Resources\Images\BM-06.JPG" />
+    <EmbeddedResource Include="Resources\Images\BM-07.JPG" />
+    <EmbeddedResource Include="Resources\Images\BM-08.JPG" />
+    <EmbeddedResource Include="Resources\Images\DM-01.JPG" />
+    <EmbeddedResource Include="Resources\Images\DM-02.JPG" />
+    <EmbeddedResource Include="Resources\Images\DM-03.JPG" />
+    <EmbeddedResource Include="Resources\Images\DM-04.JPG" />
+    <EmbeddedResource Include="Resources\Images\DM-05.JPG" />
+    <EmbeddedResource Include="Resources\Images\DM-06.JPG" />
+    <EmbeddedResource Include="Resources\Images\DM-07.JPG" />
+    <EmbeddedResource Include="Resources\Images\DM-08.JPG" />
+    <EmbeddedResource Include="Resources\Images\DM-09.JPG" />
+    <EmbeddedResource Include="Resources\Images\DM-10.JPG" />
+    <EmbeddedResource Include="Resources\Images\DM-11.JPG" />
+    <EmbeddedResource Include="Resources\Images\DM-12.JPG" />
+    <EmbeddedResource Include="Resources\Images\DM-13.JPG" />
+    <EmbeddedResource Include="Resources\Images\DM-14.JPG" />
+    <EmbeddedResource Include="Resources\Images\DM-15.JPG" />
+    <EmbeddedResource Include="Resources\Images\DM-16.JPG" />
+    <EmbeddedResource Include="Resources\Images\DM-17.JPG" />
+    <EmbeddedResource Include="Resources\Images\DM-18.JPG" />
+    <EmbeddedResource Include="Resources\Images\DM-19.JPG" />
+    <EmbeddedResource Include="Resources\Images\DM-20.JPG" />
+    <EmbeddedResource Include="Resources\Images\DM-21.JPG" />
+    <EmbeddedResource Include="Resources\Images\DM-22.JPG" />
+    <EmbeddedResource Include="Resources\Images\FM-01.JPG" />
+    <EmbeddedResource Include="Resources\Images\FM-02.JPG" />
+    <EmbeddedResource Include="Resources\Images\FM-03.JPG" />
+    <EmbeddedResource Include="Resources\Images\FM-04.JPG" />
+    <EmbeddedResource Include="Resources\Images\FM-05.JPG" />
+    <EmbeddedResource Include="Resources\Images\FM-06.JPG" />
+    <EmbeddedResource Include="Resources\Images\FM-07.JPG" />
+    <EmbeddedResource Include="Resources\Images\FM-08.JPG" />
+    <EmbeddedResource Include="Resources\Images\FM-09.JPG" />
+    <EmbeddedResource Include="Resources\Images\FM-10.JPG" />
+    <EmbeddedResource Include="Resources\Images\FM-11.JPG" />
+    <EmbeddedResource Include="Resources\Images\FM-12.JPG" />
+    <EmbeddedResource Include="Resources\Images\FM-13.JPG" />
+    <EmbeddedResource Include="Resources\Images\FM-14.JPG" />
+    <EmbeddedResource Include="Resources\Images\FM-15.JPG" />
+    <EmbeddedResource Include="Resources\Images\FM-16.JPG" />
+    <EmbeddedResource Include="Resources\Images\FM-17.JPG" />
+    <EmbeddedResource Include="Resources\Images\FM-18.JPG" />
+    <EmbeddedResource Include="Resources\Images\FM-19.JPG" />
+    <EmbeddedResource Include="Resources\Images\FM-20.JPG" />
+    <EmbeddedResource Include="Resources\Images\HM-01.JPG" />
+    <EmbeddedResource Include="Resources\Images\HM-02.JPG" />
+    <EmbeddedResource Include="Resources\Images\HM-03.JPG" />
+    <EmbeddedResource Include="Resources\Images\HM-04.JPG" />
+    <EmbeddedResource Include="Resources\Images\HM-05.JPG" />
+    <EmbeddedResource Include="Resources\Images\HM-06.JPG" />
+    <EmbeddedResource Include="Resources\Images\HM-07.JPG" />
+    <EmbeddedResource Include="Resources\Images\HM-08.JPG" />
+    <EmbeddedResource Include="Resources\Images\HM-09.JPG" />
+    <EmbeddedResource Include="Resources\Images\HM-10.JPG" />
+    <EmbeddedResource Include="Resources\Images\HM-11.JPG" />
+    <EmbeddedResource Include="Resources\Images\HM-12.JPG" />
+    <EmbeddedResource Include="Resources\Images\HM-13.JPG" />
+    <EmbeddedResource Include="Resources\Images\HM-14.JPG" />
+    <EmbeddedResource Include="Resources\Images\HM-15.JPG" />
+    <EmbeddedResource Include="Resources\Images\HM-16.JPG" />
+    <EmbeddedResource Include="Resources\Images\HM-17.JPG" />
+    <EmbeddedResource Include="Resources\Images\HM-18.JPG" />
+    <EmbeddedResource Include="Resources\Images\HM-19.JPG" />
+    <EmbeddedResource Include="Resources\Images\HM-20.JPG" />
+    <EmbeddedResource Include="Resources\Images\HM-21.JPG" />
+    <EmbeddedResource Include="Resources\Images\HM-22.JPG" />
+    <EmbeddedResource Include="Resources\Images\HM-23.JPG" />
+    <EmbeddedResource Include="Resources\Images\HM-24.JPG" />
+    <EmbeddedResource Include="Resources\Images\HM-25.JPG" />
+    <EmbeddedResource Include="Resources\Images\HM-26.JPG" />
+    <EmbeddedResource Include="Resources\Images\HM-27.JPG" />
+    <EmbeddedResource Include="Resources\Images\HM-28.JPG" />
+    <EmbeddedResource Include="Resources\Images\LM-01.JPG" />
+    <EmbeddedResource Include="Resources\Images\LM-02.JPG" />
+    <EmbeddedResource Include="Resources\Images\LM-03.JPG" />
+    <EmbeddedResource Include="Resources\Images\LM-04.JPG" />
+    <EmbeddedResource Include="Resources\Images\LM-05.JPG" />
+    <EmbeddedResource Include="Resources\Images\LM-06.JPG" />
+    <EmbeddedResource Include="Resources\Images\LM-07.JPG" />
+    <EmbeddedResource Include="Resources\Images\LM-08.JPG" />
+    <EmbeddedResource Include="Resources\Images\LM-09.JPG" />
+    <EmbeddedResource Include="Resources\Images\LM-10.JPG" />
+    <EmbeddedResource Include="Resources\Images\LM-11.JPG" />
+    <EmbeddedResource Include="Resources\Images\LM-12.JPG" />
+    <EmbeddedResource Include="Resources\Images\LM-13.JPG" />
+    <EmbeddedResource Include="Resources\Images\LM-14.JPG" />
+    <EmbeddedResource Include="Resources\Images\LM-15.JPG" />
+    <EmbeddedResource Include="Resources\Images\LM-16.JPG" />
+    <EmbeddedResource Include="Resources\Images\LM-17.JPG" />
+    <EmbeddedResource Include="Resources\Images\LM-18.JPG" />
+    <EmbeddedResource Include="Resources\Images\LM-19.JPG" />
+    <EmbeddedResource Include="Resources\Images\LM-20.JPG" />
+    <EmbeddedResource Include="Resources\Images\LM-21.JPG" />
+    <EmbeddedResource Include="Resources\Images\LM-22.JPG" />
+    <EmbeddedResource Include="Resources\Images\LM-23.JPG" />
+    <EmbeddedResource Include="Resources\Images\LM-24.JPG" />
+    <EmbeddedResource Include="Resources\Images\LM-25.JPG" />
+    <EmbeddedResource Include="Resources\Images\LM-26.JPG" />
+    <EmbeddedResource Include="Resources\Images\LM-27.JPG" />
+    <EmbeddedResource Include="Resources\Images\LM-28.JPG" />
+    <EmbeddedResource Include="Resources\Images\LM-29.JPG" />
+    <EmbeddedResource Include="Resources\Images\LM-30.JPG" />
+    <EmbeddedResource Include="Resources\Images\LM-31.JPG" />
+    <EmbeddedResource Include="Resources\Images\Sample.JPG" />
+    <EmbeddedResource Include="Resources\Images\TM-01.JPG" />
+    <EmbeddedResource Include="Resources\Images\TM-02.JPG" />
+    <EmbeddedResource Include="Resources\Images\TM-03.JPG" />
+    <EmbeddedResource Include="Resources\Images\TM-04.JPG" />
+    <EmbeddedResource Include="Resources\Images\TM-05.JPG" />
+    <EmbeddedResource Include="Resources\Images\TM-06.JPG" />
+    <EmbeddedResource Include="Resources\Images\TM-07.JPG" />
+    <EmbeddedResource Include="Resources\Images\TM-08.JPG" />
+    <EmbeddedResource Include="Resources\LM.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="ui\forms\am.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="ui\forms\bm.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="ui\forms\dm.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="ui\forms\fm.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="ui\forms\hm.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="ui\forms\lm.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="ui\forms\selectam.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="ui\forms\selectbm.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="ui\forms\selectdm.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="ui\forms\selectfm.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="ui\forms\selecthm.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="ui\forms\selectlm.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="ui\forms\selectroadpattern.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="ui\forms\selecttm.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="ui\forms\tm.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

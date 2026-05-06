@@ -1,0 +1,49 @@
+<Window x:Class="C3DRoadMarkings.UI.Forms.SelectRoadPattern"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:C3DRoadMarkings.UI.Forms"
+        Loaded="Window_Loaded" Title="SelectRoadPattern" Height="150" Width="360">
+  <Grid ShowGridLines="true" Width="auto" Height="auto">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="auto"/>
+      <RowDefinition Height="auto"/>
+    </Grid.RowDefinitions>
+    <Grid Name="Data" Row="0">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="auto"/>
+        <RowDefinition Height="auto"/>
+        <RowDefinition Height="auto"/>
+      </Grid.RowDefinitions>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="auto"/>
+        <ColumnDefinition Width="auto"/>
+      </Grid.ColumnDefinitions>
+      <Label Name="lbCategoryName" Grid.Row="0" Grid.ColumnSpan="2" Content="SelectFrom Cat" FontSize="15"/>
+      <Label Grid.Row="1" Grid.Column="0" Content="Select Marking Types:"/>
+      <ComboBox SelectionChanged="CbMarkingTypes_SelectionChanged" Name="cbMarkingTypes" Grid.Row="1"
+                Grid.Column="1" Width="200" VerticalAlignment="Center"/>
+      <Label Grid.Row="2" Grid.Column="0" Content="Select Abbrevaion:"/>
+      <ComboBox SelectionChanged="CdAbbrevation_SelectionChanged" Name="cdAbbrevation" Grid.Row="2" Grid.Column="1"
+                Width="200" VerticalAlignment="Center"/>
+    </Grid>
+    <Grid Row="1" Height="25">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="*"/>
+      </Grid.RowDefinitions>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="124"/>
+        <ColumnDefinition Width="auto"/>
+        <ColumnDefinition Width="auto"/>
+        <ColumnDefinition Width="auto"/>
+      </Grid.ColumnDefinitions>
+      <Button Click="BtnSelect_Click" Name="btnSelect" Grid.Row="0" Grid.Column="1" Width="71" Height="21"
+              Content="Select"/>
+      <Button Click="BtnSelect_Click" Name="btnOk" Grid.Row="0" Grid.Column="2" Width="71" Height="21"
+              IsDefault="true" Content="OK"/>
+      <Button Click="BtnSelect_Click" Name="btnCancel" Grid.Row="0" Grid.Column="3" Width="71" Height="21"
+              IsCancel="true" Content="Cancel"/>
+    </Grid>
+  </Grid>
+</Window>

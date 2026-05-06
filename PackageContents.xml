@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ApplicationPackage
+	SchemaVersion="1.0" 
+	Name="IND CK Road Markings" 
+	AppVersion="1.0.0.0" 
+	Description="AutoCAD Plugin: Civil.IND.RoadMarkings" 
+	Author="Neilsoft Pvt. Ltd." 
+	Icon=" " 
+	HelpFile=" " 
+	ProductCode="{581cf32b-4fe1-4ae8-88de-9a0e0311e529}" 
+	UpgradeCode=" " >
+	<CompanyDetails 
+		Name="Neilsoft Pvt. Ltd." 
+		Email="info@neilsoft.com" 
+		Phone=" "
+		Url=" "/>
+	<Components>
+		<RuntimeRequirements 
+			OS="Win32|Win64" 
+			Platform="Civil3D" 
+			SeriesMin="R23.1" 
+			SeriesMax="R29.0"/>
+		<ComponentEntry AppName="C3DINDIACKCUIX"
+                    AppDescription="C3DINDIACK"
+                    ModuleName="./UI/c3d_indck.cuix"
+                    LoadOnAutoCADStartup="true" />
+		<ComponentEntry 
+			AppName="C3DRoadMarkings"
+            AppDescription="Civil 3D India CK Road Markings"
+            ModuleName="./Contents/C3DRoadMarkings.dll"
+            LoadOnAutoCADStartup="true" />
+	</Components>					
+</ApplicationPackage>

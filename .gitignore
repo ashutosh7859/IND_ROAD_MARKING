@@ -1,0 +1,18 @@
+# Local editor and Visual Studio state
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Local build intermediates for future reconstruction work.
+# Do not ignore bin/ globally: recovered bin/debug folders in RECOV are evidence.
+obj/
+TestResults/
+
+# Local machine noise
+Thumbs.db
+Desktop.ini
+*.tmp
+*.log
+*.bak
