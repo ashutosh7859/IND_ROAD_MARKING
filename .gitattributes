@@ -1,0 +1,22 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+# Standard C# files
+*.cs text diff=csharp
+*.sln text eol=crlf
+*.csproj text eol=crlf
+*.config text eol=crlf
+
+# Binary files - ensure they are not corrupted by line ending changes
+*.dll binary
+*.pdb binary
+*.exe binary
+*.cuix binary
+*.dwg binary
+*.png binary
+*.jpg binary
+*.ico binary
+
+# XML and XAML files
+*.xml text eol=crlf
+*.xaml text eol=crlf
